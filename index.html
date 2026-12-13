@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Su Myat Cherry Oo | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+       :root {
+      --bg-dark: #0b192c;
+      --bg-card: rgba(23, 42, 69, 0.78);
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, #07111e 0%, #0f243e 55%, #0b192c 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 17, 30, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .hero-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 25%;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 1rem;
+    }
+
+    .hero-greeting {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 1.4rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 14px;
+      margin-bottom: 1.8rem;
+      font-size: 0.88rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 13px;
+      border-radius: 999px;
+      color: var(--text-main);
+    }
+
+    .hero-meta i {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      background: var(--accent);
+      color: #061322;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 52px;
+      height: 3px;
+      background: var(--accent);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.6rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 i {
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Skills */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .tag-proficient {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tag-progress {
+      background: rgba(251, 146, 60, 0.14);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.32);
+    }
+
+    /* Languages */
+    .lang-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(11, 25, 44, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+
+    .lang-badge {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: #7dd3fc;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .project-card h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 1.2rem;
+    }
+
+    .tech-tags span {
+      background: var(--accent-soft);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 17, 30, 0.75);
+      margin-top: 2rem;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem 2rem;
+      margin: 1.2rem 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-info span i {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .copyright {
+      color: #94a3b8;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+  <header>
+    <nav>
+      <a href="#" class="logo">&lt;DevPortfolio /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="su.jpg" alt="Su Myat Cherry Oo" class="hero-avatar" />
+    <div class="hero-greeting">Hello, I am</div>
+    <h1>Su Myat Cherry Oo</h1>
+    <p class="hero-desc">
+      Aspiring Web Developer passionate about building clean, responsive websites. Skilled in HTML, CSS, JavaScript, and Git, and currently expanding into back-end and modern frameworks in progress.
+    </p>
+
+    <div class="hero-meta">
+      <span><i class="fas fa-map-marker-alt"></i> Madaya, Myanmar</span>
+      <span><i class="fas fa-phone"></i> 09256755300</span>
+      <span><i class="fas fa-email"></i> suriwiwi26@gmail.com</span>
+      <span><i class="fas fa-graduation-cap"></i> University of Computer Studies, Meiktila</span>
+    </div>
+
+    <a href="#projects" class="btn">View My Work</a>
+  </section>
+
+  <!-- About & Languages -->
+  <section id="about">
+    <h2 class="section-title">About &amp; Languages</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3><i class="fas fa-user-graduate"></i> Education &amp; Background</h3>
+         <p>
+        <p>University of Computer Studies,Meiktila(2022-Present)
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-language"></i> Languages</h3>
+        <ul class="lang-list">
+          <li>
+            <span>Burmese</span>
+            <span class="lang-badge">Native</span>
+          </li>
+          <li>
+            <span>English</span>
+            <span class="lang-badge">Intermediate(A2-B1)</span>
+          </li>
+          <li>
+            <span>Japanese</span>
+            <span class="lang-badge">JLPT N4</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3><i class="fas fa-check-circle"></i> Proficient</h3>
+        <p>Core technologies I am comfortable using to build and manage web projects.</p>
+        <div class="skill-tags">
+          <span class="tag tag-proficient">HTML</span>
+          <span class="tag tag-proficient">CSS</span>
+          <span class="tag tag-proficient">JavaScript</span>
+          <span class="tag tag-proficient">Git</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-spinner"></i> In Progress</h3>
+        <p>Frameworks, databases, and full-stack tools currently in progress.</p>
+        <div class="skill-tags">
+          <span class="tag tag-progress">Bootstrap</span>
+          <span class="tag tag-progress">PHP</span>
+          <span class="tag tag-progress">MySQL</span>
+          <span class="tag tag-progress">Laravel Framework</span>
+          <span class="tag tag-progress">React</span>
+          <span class="tag tag-progress">Express</span>
+          <span class="tag tag-progress">React Native</span>
+          <span class="tag tag-progress">Next.js</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Interactive E-Commerce Product Showcase</h3>
+        <p>
+          Responsive product showcase interface featuring category filtering and an interactive shopping cart (add, remove, quantity update, and total calculation).
+          </p>
+        <div class="tech-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <div class="project-links">
+<a href="https://github.com/sumyatcherryoo/product-showcase" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source Code</a>
+<a href="https://github.com/sumyatcherryoo/product-showcase" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Personal Task &amp; Study Planner</h3>
+        <p>
+          Daily study and task planner app with task creation, editing, completion filtering, and browser Local Storage persistence.
+        </p>
+        <div class="tech-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/sumyatcherryoo/product-showcase" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source Code</a>
+<a href="https://github.com/sumyatcherryoo/Personal-Task-Study-Planner" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Simple Blog &amp; CMS (In Progress)</h3>
+        <p>
+          Beginner CRUD blog platform built while learning back-end development, connecting posts with MySQL and Laravel.
+        </p>
+        <div class="tech-tags">
+          <span>PHP</span>
+          <span>MySQL</span>
+          <span>Laravel</span>
+        </div>
+        <div class="project-links">
+   <a href="https://github.com/sumyatcherryoo/product-showcase" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source Code</a>
+   <a href="https://github.com/sumyatcherryoo/simple-blog-cms" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+        </div>
+      </div>
+</div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <h2 class="section-title" style="margin-bottom: 0.8rem;">Get In Touch</h2>
+    <p style="color: var(--text-muted); font-size: 0.92rem;">Open to Web Developer Internship opportunities.</p>
+
+    <div class="footer-info">
+      <span><i class="fas fa-phone"></i> 09256755300</span>
+            <span><i class="fas fa-email"></i> suriwiwi26@gmail.com</span>
+      <span><i class="fas fa-graduation-cap"></i> University of Computer Studies, Meiktila</span>
+    </div>
+
+    <div class="copyright">&copy; 2026 Su Myat Cherry Oo. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
